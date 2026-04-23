@@ -1,0 +1,26 @@
+name: Anti-Mock Guardrail
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened]
+
+jobs:
+  anti-mock-guardrail:
+    name: "Detect Mock/Demo Patterns"
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      
+      - name: Run Anti-Mock Guardrail
+        run: node scripts/ci/anti-mock-guardrail.mjs

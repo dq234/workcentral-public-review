@@ -1,0 +1,34 @@
+name: No Email-Domain Access Guardrail
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  email-domain-guardrail:
+    name: Check for Email-Domain Access Shortcuts
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run email-domain access guardrail
+        run: node scripts/ci/no-email-domain-access-guardrail.mjs
+        
+      - name: Report success
+        if: success()
+        run: |
+          echo "✅ No email-domain access shortcuts found."
+          echo "All access decisions are DB-driven."

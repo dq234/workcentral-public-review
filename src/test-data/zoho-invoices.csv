@@ -1,0 +1,4 @@
+Invoice#,Customer Name,Email,Invoice Date,Due Date,Sub Total,Tax Total,Total,Balance,Status,Currency Code,Notes,Terms & Conditions
+INV-001,John Smith,john@acme.com,2024-01-15,2024-02-14,1000.00,100.00,1100.00,1100.00,Sent,USD,Service delivery invoice,Payment due within 30 days
+INV-002,Jane Doe,jane@techstart.com,2024-01-20,2024-02-04,2500.00,250.00,2750.00,0.00,Paid,USD,Consulting services,Payment due within 15 days
+INV-003,Mike Wilson,mike@globalsol.com,2024-01-25,2024-03-10,750.00,75.00,825.00,825.00,Sent,USD,Product delivery,Payment due within 45 days

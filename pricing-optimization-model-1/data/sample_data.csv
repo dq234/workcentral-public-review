@@ -1,0 +1,11 @@
+id,product_name,base_price,discount,final_price
+1,Product A,100.00,10,90.00
+2,Product B,150.00,15,135.00
+3,Product C,200.00,20,180.00
+4,Product D,250.00,25,225.00
+5,Product E,300.00,30,270.00
+6,Product F,350.00,35,315.00
+7,Product G,400.00,40,360.00
+8,Product H,450.00,45,405.00
+9,Product I,500.00,50,450.00
+10,Product J,550.00,55,495.00

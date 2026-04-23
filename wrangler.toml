@@ -1,0 +1,8 @@
+name = "workcentral-platform"
+pages_build_output_dir = "dist"
+
+[vars]
+SKIP_DEPENDENCY_INSTALL = "1"
+NODE_VERSION = "20"
+VITE_SUPABASE_URL = "https://hlfjigpwjrxxjowzealr.supabase.co"
+VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhsZmppZ3B3anJ4eGpvd3plYWxyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mzk0NDk1OTcsImV4cCI6MjA1NTAyNTU5N30.9TDAEPqhZ3SWRx2PL18SiA1W9UjyqTVgoDKczFxdH4I"

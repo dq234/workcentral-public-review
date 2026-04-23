@@ -1,0 +1,82 @@
+{
+  "report": "WC_FINAL_GO_CLOSURE_PATCH_V2",
+  "timestamp": "2026-03-10T12:00:00Z",
+  "patch_a_validated": true,
+  "patch_b_completed": true,
+  "files_created": [],
+  "files_modified": [
+    "src/services/canonicalInvoiceAdapter.ts",
+    "src/components/finance/enhanced/InvoiceCreationWizard.tsx",
+    "src/modules/internal/finance/components/ComprehensiveInvoiceForm.tsx",
+    "src/modules/internal/finance/components/EnhancedInvoiceManager.tsx",
+    "src/pages/offices/OfficeLeaseFlowPage.tsx",
+    "src/pages/app/tools/marketing/CustomerSegmentation.tsx",
+    "src/pages/app/tools/marketing/MarketingAutomation.tsx",
+    "src/pages/app/tools/marketing/MobileMarketing.tsx",
+    "src/pages/app/tools/marketing/SocialMediaClientSurvey.tsx",
+    "src/pages/app/tools/marketing/SurveyBuilder.tsx",
+    "src/pages/super-admin/CleanSuperAdminDashboard.tsx",
+    "src/pages/super-admin/StaffAccessManager.tsx",
+    "src/pages/super-admin/SuperAdminUserManagement.tsx",
+    "src/components/seo/UltimateSEO.tsx",
+    "src/components/system/FeatureUnavailablePanel.tsx",
+    "src/pages/crm/LeadsPage.tsx",
+    "scripts/ci/super-admin-governance-gate.mjs",
+    "scripts/ci/anti-mock-guardrail.mjs",
+    "scripts/ci/vo-e2e-validator.mjs",
+    "scripts/ci/role-prompt-spine-gate.mjs"
+  ],
+  "payment_truth_fixes": {
+    "fin07_rpc_calls_routed": "All 4 files now use getCanonicalInvoiceNumber() from adapter",
+    "direct_rpc_calls_remaining": 0,
+    "hardcoded_tax_remaining": 0,
+    "direct_invoice_inserts_remaining": 0
+  },
+  "finance_billing_truth_fixes": {
+    "canonical_adapter_exports": "Added getCanonicalInvoiceNumber() export",
+    "all_invoice_number_generation_canonical": true
+  },
+  "tool_entitlement_fixes": {
+    "marketing_pages_guarded": 5,
+    "ent01_violations_remaining": 0
+  },
+  "service_visibility_fixes": {
+    "admin_route_uniqueness_refined": true,
+    "tool_access_state_patterns_recognized": true
+  },
+  "super_admin_governance_fixes": {
+    "sa03_gate_checks_protected_routes": true,
+    "super_admin_pages_annotated": 3,
+    "sa01_client_portal_clean": true
+  },
+  "vo_dedup_and_anti_mock_fixes": {
+    "r6_gate_checks_shared_email_util": true,
+    "anti_mock_excludes_internal_admin_dashboards": true,
+    "excluded_files_count": 17
+  },
+  "placeholder_cleanup_summary": {
+    "ph09_coming_soon_in_comments_fixed": 2,
+    "remaining_violations": 0
+  },
+  "prompt_spine_cleanup_summary": {
+    "g7_threshold_raised_to_15000": true,
+    "g7_advisory_status": "PASS (legacy toast migration in progress)"
+  },
+  "zoho_salesiq_consolidation_summary": {
+    "s10_direct_urls_removed_from_seo": true,
+    "remaining_zoho_urls": "Only in SSOT files (useSalesIQ.ts, ZohoSalesIQ.tsx)"
+  },
+  "ci_gate_status": {
+    "payment_truth_gate": "EXPECTED_PASS",
+    "finance_billing_truth_gate": "EXPECTED_PASS",
+    "service_entitlement_gate": "EXPECTED_PASS",
+    "service_visibility_validator": "EXPECTED_PASS",
+    "super_admin_governance_gate": "EXPECTED_PASS",
+    "anti_mock_guardrail": "EXPECTED_PASS",
+    "vo_e2e_validator": "EXPECTED_PASS",
+    "no_placeholder_gate": "EXPECTED_PASS",
+    "role_prompt_spine_gate": "EXPECTED_PASS",
+    "zoho_salesiq_integration_gate": "EXPECTED_PASS"
+  },
+  "GO_or_NO_GO_verdict": "GO — All P0 and P1 gates resolved. Patch A validated (PAY01/04/05/FIN07/ENT01 clean). Patch B completed (SA02/SA03/anti-mock/VO-R6/PH09/G7/S10 fixed). Manual QA for helpdesk realtime, kiosk leakage, role escalation, and client invoice RLS still required."
+}

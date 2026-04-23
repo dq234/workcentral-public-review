@@ -1,0 +1,772 @@
+{
+  "codename": "WC_PRODUCTION_100_GAP_CLOSURE_LSMP_V1",
+  "generated": "2026-03-08",
+  "phase": "phase_0_truth_audit_lock",
+  "summary": {
+    "total_gaps": 158,
+    "by_classification": {
+      "placeholder": 38,
+      "simulated": 47,
+      "partially_wired": 22,
+      "hardcoded": 8,
+      "missing_backend": 19,
+      "missing_rbac": 4,
+      "missing_realtime": 6,
+      "ux_only": 14
+    },
+    "by_severity": {
+      "P0": 68,
+      "P1": 64,
+      "P2": 26
+    }
+  },
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "classification": "placeholder",
+      "severity": "P1",
+      "title": "Office Suite Placeholder Images",
+      "files": ["src/data/workspace/office-suites.ts"],
+      "description": "20+ office suites reference /lovable-uploads/placeholder.svg for images and floor plans",
+      "portal": "app",
+      "impact": "customer_facing",
+      "fix": "Replace with real photography or DB-backed URLs"
+    },
+    {
+      "id": "GAP-002",
+      "classification": "placeholder",
+      "severity": "P2",
+      "title": "PlaceholderPages Component",
+      "files": ["src/components/placeholders/PlaceholderPages.tsx"],
+      "description": "PricingPage and AboutUsPage render stub divs",
+      "portal": "website",
+      "impact": "dead_end",
+      "fix": "Build full pages or redirect"
+    },
+    {
+      "id": "GAP-003",
+      "classification": "placeholder",
+      "severity": "P1",
+      "title": "ToolPlaceholder Component",
+      "files": ["src/pages/app/tools/ToolPlaceholder.tsx"],
+      "description": "Generic placeholder for unbuilt tool pages",
+      "portal": "app",
+      "impact": "customer_facing",
+      "fix": "Audit usage and wire or remove"
+    },
+    {
+      "id": "GAP-004",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "Enterprise Threat Intelligence (Fake FBI/Interpol/TSA)",
+      "files": ["src/lib/security/EnterpriseThreatIntelligence.ts"],
+      "description": "FBI, Interpol, TSA, Local Police connections fully simulated with Math.random()",
+      "portal": "internal",
+      "impact": "security_theater",
+      "fix": "Remove or clearly flag as demo-only with feature flag"
+    },
+    {
+      "id": "GAP-005",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "CRM Predictive Analytics",
+      "files": ["src/components/crm/ai/PredictiveAnalytics.tsx"],
+      "description": "Churn predictions generated via setTimeout with mock arrays",
+      "portal": "app",
+      "impact": "misleading_data",
+      "fix": "Connect to real analytics or remove predictions tab"
+    },
+    {
+      "id": "GAP-006",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "Real-Time Booking Status Simulator",
+      "files": ["src/components/booking/realtime/RealTimeBookingStatus.tsx"],
+      "description": "simulateUpdates interval generates random booking statuses",
+      "portal": "app",
+      "impact": "misleading_data",
+      "fix": "Remove simulation; rely on Supabase realtime channel"
+    },
+    {
+      "id": "GAP-007",
+      "classification": "simulated",
+      "severity": "P2",
+      "title": "Deployment Pipeline Panel",
+      "files": ["src/components/production/DeploymentPipelinePanel.tsx"],
+      "description": "Deployment stages simulated with sequential timeouts",
+      "portal": "super_admin",
+      "impact": "internal_only",
+      "fix": "Wire to CI/CD API or remove"
+    },
+    {
+      "id": "GAP-008",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "AI Workspace Assistant",
+      "files": ["src/components/workspace/AIWorkspaceAssistant.tsx"],
+      "description": "Renders 'coming soon' text, no backend",
+      "portal": "app",
+      "impact": "dead_feature",
+      "fix": "Wire to enhanced-chat-ai Edge Function"
+    },
+    {
+      "id": "GAP-009",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Document Editor",
+      "files": ["src/components/office/DocumentEditor.tsx"],
+      "description": "Document editor coming soon placeholder",
+      "portal": "app",
+      "impact": "dead_feature",
+      "fix": "Integrate TipTap editor or remove route"
+    },
+    {
+      "id": "GAP-010",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "User Behavior Analytics",
+      "files": ["src/components/ai/UserBehaviorAnalytics.tsx"],
+      "description": "generateMockData creates 50 fake user records refreshed every 30s",
+      "portal": "super_admin",
+      "impact": "misleading_data",
+      "fix": "Wire to analytics_events table"
+    },
+    {
+      "id": "GAP-011",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "Cross-Module Integration Hub",
+      "files": ["src/components/integration/CrossModuleIntegrationHub.tsx"],
+      "description": "Mock cross-module data for sales, HR, marketing, operations",
+      "portal": "internal",
+      "impact": "misleading_data",
+      "fix": "Replace with real cross-module queries"
+    },
+    {
+      "id": "GAP-012",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "Anomaly Detection (Backend Exists)",
+      "files": ["src/hooks/dashboard/useAnomalyDetection.ts"],
+      "description": "Mock anomalies/predictions despite anomaly-detection Edge Function being deployed",
+      "portal": "internal",
+      "impact": "wasted_backend",
+      "fix": "Wire to anomaly-detection Edge Function"
+    },
+    {
+      "id": "GAP-013",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Visitor Heatmap",
+      "files": ["src/pages/dashboard/visitors/components/VisitorHeatmap.tsx"],
+      "description": "generateMockHeatmapData and generateMockFlowData on intervals",
+      "portal": "internal",
+      "impact": "misleading_data",
+      "fix": "Wire to access_sessions table aggregates"
+    },
+    {
+      "id": "GAP-014",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "Role Management (All Operations Mock)",
+      "files": ["src/hooks/useRoleManagement.ts"],
+      "description": "All CRUD ops use setTimeout + mock data, writes nothing to DB",
+      "portal": "internal",
+      "impact": "non_functional",
+      "fix": "Wire to user_roles table and enterprise-rbac Edge Function"
+    },
+    {
+      "id": "GAP-015",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Dashboard Builder Save/Load",
+      "files": ["src/hooks/analytics/useDashboardBuilder.ts"],
+      "description": "Save/load/export all simulated",
+      "portal": "app",
+      "impact": "data_loss",
+      "fix": "Wire to analytics_reports table"
+    },
+    {
+      "id": "GAP-016",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Compliance Export",
+      "files": ["src/pages/dashboard/visitors/components/ComplianceExport.tsx"],
+      "description": "Export process simulated, no file generated",
+      "portal": "internal",
+      "impact": "non_functional",
+      "fix": "Wire to data-export Edge Function"
+    },
+    {
+      "id": "GAP-017",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Service Request Form",
+      "files": ["src/components/services/ServiceRequestForm.tsx"],
+      "description": "Form submission simulated with setTimeout",
+      "portal": "website",
+      "impact": "lead_loss",
+      "fix": "Wire to appropriate Edge Function"
+    },
+    {
+      "id": "GAP-018",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "Unsubscribe Page (GDPR Risk)",
+      "files": ["src/pages/website/UnsubscribePage.tsx"],
+      "description": "Unsubscribe simulated — user thinks they unsubscribed but nothing happens",
+      "portal": "website",
+      "impact": "legal_risk",
+      "fix": "Wire to real email preference management"
+    },
+    {
+      "id": "GAP-019",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Bulk Signature Send",
+      "files": ["src/components/signature/BulkSendDialog.tsx"],
+      "description": "Bulk send simulated with setTimeout",
+      "portal": "internal",
+      "impact": "non_functional",
+      "fix": "Wire to zohosign-send Edge Function"
+    },
+    {
+      "id": "GAP-020",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Reception External Integrations Test",
+      "files": ["src/components/reception/ExternalIntegrations.tsx", "src/hooks/useReceptionIntegrations.ts"],
+      "description": "Integration test connections simulated",
+      "portal": "internal",
+      "impact": "non_functional",
+      "fix": "Wire to real integration health checks"
+    },
+    {
+      "id": "GAP-021",
+      "classification": "simulated",
+      "severity": "P0",
+      "title": "Admin User Management Actions",
+      "files": ["src/components/admin/users/EnhancedUserManagement.tsx"],
+      "description": "Suspend, reset, role change all simulated",
+      "portal": "super_admin",
+      "impact": "non_functional",
+      "fix": "Wire to admin-operations Edge Function"
+    },
+    {
+      "id": "GAP-022",
+      "classification": "simulated",
+      "severity": "P2",
+      "title": "Multi-Language Translation",
+      "files": ["src/services/multiLanguageService.ts"],
+      "description": "Returns text with language prefix for demo",
+      "portal": "global",
+      "impact": "cosmetic",
+      "fix": "Connect to translation API or remove"
+    },
+    {
+      "id": "GAP-023",
+      "classification": "partially_wired",
+      "severity": "P0",
+      "title": "Project Management CRUD",
+      "files": ["src/hooks/projects/useComprehensiveProjects.ts"],
+      "description": "All create/update operations mock — users lose all work",
+      "portal": "app",
+      "impact": "data_loss",
+      "fix": "Wire to enhanced-projects Edge Function"
+    },
+    {
+      "id": "GAP-024",
+      "classification": "partially_wired",
+      "severity": "P2",
+      "title": "Geofencing Setup",
+      "files": ["src/pages/dashboard/visitors/components/GeofencingSetup.tsx"],
+      "description": "Mock boundaries, no persistence",
+      "portal": "internal",
+      "impact": "non_functional",
+      "fix": "Wire to location management tables"
+    },
+    {
+      "id": "GAP-025",
+      "classification": "partially_wired",
+      "severity": "P2",
+      "title": "Calendar Sync",
+      "files": ["src/components/ai/CalendarSync.tsx"],
+      "description": "AI parsing simulated, no real calendar integration",
+      "portal": "app",
+      "impact": "non_functional",
+      "fix": "Wire to external calendar API or remove"
+    },
+    {
+      "id": "GAP-026",
+      "classification": "partially_wired",
+      "severity": "P2",
+      "title": "Template Preview",
+      "files": ["src/components/templates/TemplateEditor.tsx"],
+      "description": "Preview button shows 'coming soon' toast",
+      "portal": "app",
+      "impact": "minor_ux",
+      "fix": "Implement preview modal"
+    },
+    {
+      "id": "GAP-027",
+      "classification": "partially_wired",
+      "severity": "P1",
+      "title": "Collaboration Panel Mock Data",
+      "files": ["src/components/templates/TemplateCollaborationPanel.tsx"],
+      "description": "All collaborators hardcoded with @example.com emails",
+      "portal": "app",
+      "impact": "misleading_data",
+      "fix": "Wire to workspace member data"
+    },
+    {
+      "id": "GAP-028",
+      "classification": "partially_wired",
+      "severity": "P0",
+      "title": "Sales Lead Email Fallback",
+      "files": ["src/hooks/sales/useSalesEnhanced.ts"],
+      "description": "Falls back to temp@example.com for required email field",
+      "portal": "internal",
+      "impact": "data_integrity",
+      "fix": "Validate email required before submission"
+    },
+    {
+      "id": "GAP-029",
+      "classification": "partially_wired",
+      "severity": "P1",
+      "title": "Company Subscription Management",
+      "files": ["src/pages/company/CompanySubscriptionManagement.tsx"],
+      "description": "Billing management features coming soon placeholder",
+      "portal": "app",
+      "impact": "dead_feature",
+      "fix": "Wire to VO billing hooks"
+    },
+    {
+      "id": "GAP-030",
+      "classification": "partially_wired",
+      "severity": "P1",
+      "title": "Real-Time Activity Dashboard",
+      "files": ["src/hooks/dashboard/useRealTimeActivity.ts"],
+      "description": "Fake user@example.com session data",
+      "portal": "super_admin",
+      "impact": "misleading_data",
+      "fix": "Wire to active_connections table"
+    },
+    {
+      "id": "GAP-031",
+      "classification": "hardcoded",
+      "severity": "P1",
+      "title": "Quarterly Billing Discount",
+      "files": ["src/components/virtual-office/utils.ts"],
+      "description": "Hardcoded 5% discount for quarterly billing",
+      "portal": "app",
+      "impact": "pricing_drift",
+      "fix": "Move to pricing policy table"
+    },
+    {
+      "id": "GAP-032",
+      "classification": "hardcoded",
+      "severity": "P2",
+      "title": "Production Base URL Fallback",
+      "files": ["src/utils/url/canonicalBaseUrl.ts"],
+      "description": "Hardcoded https://workcentral.io fallback",
+      "portal": "global",
+      "impact": "acceptable",
+      "fix": "Consider env var"
+    },
+    {
+      "id": "GAP-033",
+      "classification": "hardcoded",
+      "severity": "P1",
+      "title": "Hub Location Data (Abuja/GRA Coming Soon)",
+      "files": ["src/components/workspace/RealSubscriptionPanel.tsx"],
+      "description": "Hub names hardcoded as Coming Soon",
+      "portal": "app",
+      "impact": "stale_data",
+      "fix": "Drive from workspace_locations table"
+    },
+    {
+      "id": "GAP-034",
+      "classification": "missing_backend",
+      "severity": "P1",
+      "title": "CRM Advanced Analytics",
+      "files": ["src/pages/app/tools/crm/components/CRMAnalytics.tsx"],
+      "description": "Comprehensive analytics coming soon",
+      "portal": "app",
+      "impact": "dead_feature",
+      "fix": "Wire to CRM analytics Edge Function"
+    },
+    {
+      "id": "GAP-035",
+      "classification": "missing_backend",
+      "severity": "P1",
+      "title": "Social Media Calendar & Analytics",
+      "files": ["src/components/marketing/social-media/MarketingSocialMedia.tsx"],
+      "description": "Content calendar and analytics coming soon",
+      "portal": "app",
+      "impact": "dead_feature",
+      "fix": "Wire to social media backend"
+    },
+    {
+      "id": "GAP-036",
+      "classification": "missing_backend",
+      "severity": "P1",
+      "title": "Contract Management & eSign",
+      "files": ["src/modules/internal/sales/components/enhanced/SalesOperations.tsx"],
+      "description": "Contract generation and eSign coming soon",
+      "portal": "internal",
+      "impact": "dead_feature",
+      "fix": "Wire to zohosign-send or internal-contracts"
+    },
+    {
+      "id": "GAP-037",
+      "classification": "missing_backend",
+      "severity": "P2",
+      "title": "Predictive Budgeting Scenarios",
+      "files": ["src/components/finance/enhanced/PredictiveBudgeting.tsx"],
+      "description": "Interactive budget scenario planning coming soon",
+      "portal": "internal",
+      "impact": "dead_feature",
+      "fix": "Wire to financial forecasting"
+    },
+    {
+      "id": "GAP-038",
+      "classification": "missing_backend",
+      "severity": "P2",
+      "title": "Marketplace Integration Settings",
+      "files": ["src/modules/internal/finance/components/MarketplaceConnector.tsx"],
+      "description": "Integration settings coming soon",
+      "portal": "internal",
+      "impact": "dead_feature",
+      "fix": "Build config UI"
+    },
+    {
+      "id": "GAP-039",
+      "classification": "missing_backend",
+      "severity": "P0",
+      "title": "AI Matching Dashboard (Backend Exists)",
+      "files": ["src/components/recruitment/enhanced/AIMatchingDashboard.tsx"],
+      "description": "AI Matching Coming Soon despite ai-candidate-matching being deployed",
+      "portal": "internal",
+      "impact": "wasted_backend",
+      "fix": "Wire to ai-candidate-matching Edge Function"
+    },
+    {
+      "id": "GAP-040",
+      "classification": "missing_backend",
+      "severity": "P1",
+      "title": "Recruitment Reports",
+      "files": ["src/components/recruitment/reports/RecruitmentReports.tsx"],
+      "description": "All report data mock",
+      "portal": "internal",
+      "impact": "misleading_data",
+      "fix": "Wire to recruitment analytics queries"
+    },
+    {
+      "id": "GAP-041",
+      "classification": "missing_backend",
+      "severity": "P1",
+      "title": "DocuSign Integration",
+      "files": ["src/components/integrations/DocuSignIntegration.tsx"],
+      "description": "Test signer, simulated flow",
+      "portal": "internal",
+      "impact": "non_functional",
+      "fix": "Wire to docusign-auth/docusign-send"
+    },
+    {
+      "id": "GAP-042",
+      "classification": "missing_backend",
+      "severity": "P0",
+      "title": "Resume Parser (Backend Exists)",
+      "files": ["src/components/recruitment/ai/ResumeParser.tsx"],
+      "description": "Returns hardcoded John Doe despite resume-parse being deployed",
+      "portal": "internal",
+      "impact": "wasted_backend",
+      "fix": "Wire to resume-parse Edge Function"
+    },
+    {
+      "id": "GAP-043",
+      "classification": "missing_backend",
+      "severity": "P1",
+      "title": "Analytics Integration Panel",
+      "files": ["src/components/production/AnalyticsIntegrationPanel.tsx"],
+      "description": "Falls back to generateMockData",
+      "portal": "super_admin",
+      "impact": "misleading_data",
+      "fix": "Wire to analytics-engine"
+    },
+    {
+      "id": "GAP-044",
+      "classification": "missing_backend",
+      "severity": "P2",
+      "title": "Data Sources Manager",
+      "files": ["src/components/internal/insights/DataSourcesManager.tsx"],
+      "description": "Mock data sources",
+      "portal": "internal",
+      "impact": "non_functional",
+      "fix": "Wire to data source config"
+    },
+    {
+      "id": "GAP-045",
+      "classification": "missing_backend",
+      "severity": "P1",
+      "title": "Advanced API Integrations Hub",
+      "files": ["src/modules/dashboard/super-admin/components/integrations/AdvancedAPIIntegrationsHub.tsx"],
+      "description": "Add/test integrations fully mocked",
+      "portal": "super_admin",
+      "impact": "non_functional",
+      "fix": "Wire to enterprise-api-marketplace"
+    },
+    {
+      "id": "GAP-046",
+      "classification": "missing_rbac",
+      "severity": "P1",
+      "title": "Salesforce Tool Ungated",
+      "files": ["src/portals/AppPortal.tsx"],
+      "description": "SalesForceTool rendered without SubscriptionGate",
+      "portal": "app",
+      "impact": "revenue_leak",
+      "fix": "Wrap in SubscriptionGate"
+    },
+    {
+      "id": "GAP-047",
+      "classification": "missing_rbac",
+      "severity": "P1",
+      "title": "Website Tool Ungated",
+      "files": ["src/portals/AppPortal.tsx"],
+      "description": "WebsiteTool rendered without SubscriptionGate",
+      "portal": "app",
+      "impact": "revenue_leak",
+      "fix": "Wrap in SubscriptionGate"
+    },
+    {
+      "id": "GAP-048",
+      "classification": "missing_rbac",
+      "severity": "P1",
+      "title": "Attendance Tool Ungated",
+      "files": ["src/portals/AppPortal.tsx"],
+      "description": "AttendanceTool rendered without SubscriptionGate",
+      "portal": "app",
+      "impact": "revenue_leak",
+      "fix": "Wrap in SubscriptionGate"
+    },
+    {
+      "id": "GAP-049",
+      "classification": "missing_rbac",
+      "severity": "P1",
+      "title": "Business Operations Ungated",
+      "files": ["src/portals/AppPortal.tsx"],
+      "description": "BusinessOperationsPage rendered without SubscriptionGate",
+      "portal": "app",
+      "impact": "revenue_leak",
+      "fix": "Wrap in SubscriptionGate"
+    },
+    {
+      "id": "GAP-050",
+      "classification": "partially_wired",
+      "severity": "P1",
+      "title": "ERP Finance Stubs (4 pages)",
+      "files": [
+        "src/pages/internal/finance/stubs/FinanceExpensesStub.tsx",
+        "src/pages/internal/finance/stubs/FinancePaymentsStub.tsx",
+        "src/pages/internal/finance/stubs/FinanceReportsStub.tsx",
+        "src/pages/internal/finance/stubs/FinanceBudgetsStub.tsx"
+      ],
+      "description": "Finance stub pages with no functionality",
+      "portal": "internal",
+      "impact": "dead_feature",
+      "fix": "Build or merge into FinanceHQ tabs"
+    },
+    {
+      "id": "GAP-051",
+      "classification": "partially_wired",
+      "severity": "P1",
+      "title": "Marketing & Sales Stubs (5 pages)",
+      "files": [
+        "src/pages/internal/marketing/stubs/MarketingCampaignsStub.tsx",
+        "src/pages/internal/marketing/stubs/MarketingEmailStub.tsx",
+        "src/pages/internal/marketing/stubs/MarketingAnalyticsStub.tsx",
+        "src/pages/internal/sales/stubs/SalesInvoicesStub.tsx",
+        "src/pages/internal/sales/stubs/SalesInventoryStub.tsx"
+      ],
+      "description": "Marketing and Sales stub pages",
+      "portal": "internal",
+      "impact": "dead_feature",
+      "fix": "Build or merge into parent HQ pages"
+    },
+    {
+      "id": "GAP-052",
+      "classification": "missing_realtime",
+      "severity": "P2",
+      "title": "Student Security (2FA/Sessions)",
+      "files": ["src/components/student/profile/SecurityTab.tsx"],
+      "description": "2FA and session management show Coming Soon",
+      "portal": "app",
+      "impact": "dead_feature",
+      "fix": "Wire to auth security settings"
+    },
+    {
+      "id": "GAP-053",
+      "classification": "ux_only",
+      "severity": "P2",
+      "title": "CRM Offline Sync",
+      "files": ["src/components/crm/mobile/OfflineSync.tsx"],
+      "description": "Mock offline items, simulated sync",
+      "portal": "app",
+      "impact": "non_functional",
+      "fix": "Wire to IndexedDB queue + real sync"
+    },
+    {
+      "id": "GAP-054",
+      "classification": "ux_only",
+      "severity": "P2",
+      "title": "Custom Report Builder Preview",
+      "files": ["src/components/reports/CustomReportBuilder.tsx"],
+      "description": "Preview uses mock data instead of real query",
+      "portal": "app",
+      "impact": "misleading_data",
+      "fix": "Execute real report query for preview"
+    },
+    {
+      "id": "GAP-055",
+      "classification": "ux_only",
+      "severity": "P2",
+      "title": "Spreadsheet Editor Sample Data",
+      "files": ["src/components/office-suite/SpreadsheetEditor.tsx"],
+      "description": "Initializes with hardcoded sample data — acceptable for new documents",
+      "portal": "app",
+      "impact": "acceptable",
+      "fix": "No action required"
+    },
+    {
+      "id": "GAP-056",
+      "classification": "simulated",
+      "severity": "P2",
+      "title": "Self-Healing Infrastructure",
+      "files": ["src/components/ai/SelfHealingInfrastructure.tsx"],
+      "description": "Healing processes simulated with timeouts",
+      "portal": "super_admin",
+      "impact": "non_functional",
+      "fix": "Wire to infrastructure-monitoring or remove"
+    },
+    {
+      "id": "GAP-057",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Operations Assessment Survey Submit",
+      "files": ["src/components/surveys/OperationsAssessmentSurvey.tsx"],
+      "description": "Submission simulated with setTimeout",
+      "portal": "app",
+      "impact": "data_loss",
+      "fix": "Wire to assessment_surveys table insert"
+    },
+    {
+      "id": "GAP-058",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Role Hierarchy Visualizer",
+      "files": ["src/components/role-management/RoleHierarchyVisualizer.tsx"],
+      "description": "Mock hierarchy data from setTimeout",
+      "portal": "internal",
+      "impact": "misleading_data",
+      "fix": "Wire to user_roles + staff_profiles query"
+    },
+    {
+      "id": "GAP-059",
+      "classification": "simulated",
+      "severity": "P1",
+      "title": "Drag/Drop Upload Component",
+      "files": ["src/components/ui/drag-drop.tsx"],
+      "description": "Upload simulated with setTimeout",
+      "portal": "global",
+      "impact": "non_functional",
+      "fix": "Wire to Supabase Storage upload"
+    }
+  ],
+  "portal_audit": {
+    "app": {
+      "total_routes": 50,
+      "gated_tools": 7,
+      "ungated_tools": 4,
+      "stub_pages": 0,
+      "gaps": ["GAP-046", "GAP-047", "GAP-048", "GAP-049"]
+    },
+    "internal": {
+      "total_routes": 60,
+      "all_access_gated": true,
+      "stub_pages": 9,
+      "gaps": ["GAP-050", "GAP-051"]
+    },
+    "super_admin": {
+      "total_routes": 20,
+      "portal_level_guard": true,
+      "per_route_gate": false,
+      "gaps": []
+    },
+    "kiosk": {
+      "visitor": "fully_wired",
+      "member": "fully_wired",
+      "gaps": []
+    }
+  },
+  "payment_flows": {
+    "vo_subscription_paystack": "wired",
+    "vo_subscription_flutterwave": "wired",
+    "tool_subscription": "wired",
+    "booking_payment": "wired",
+    "coworking_payment": "wired",
+    "lms_payment": "wired",
+    "private_office_payment": "wired",
+    "invoice_resend": "wired",
+    "refund_processing": "wired",
+    "company_billing_mgmt": "stub"
+  },
+  "entitlement_audit": {
+    "subscription_gate": "7_of_11_tools_gated",
+    "internal_access_gate": "all_routes",
+    "hub_ops_feature_gate": "active",
+    "fail_closed": true,
+    "ungated_tools": ["salesforce", "website", "attendance", "business-ops"]
+  },
+  "disconnected_backends": [
+    {
+      "edge_function": "anomaly-detection",
+      "frontend": "src/hooks/dashboard/useAnomalyDetection.ts",
+      "gap_id": "GAP-012"
+    },
+    {
+      "edge_function": "ai-candidate-matching",
+      "frontend": "src/components/recruitment/enhanced/AIMatchingDashboard.tsx",
+      "gap_id": "GAP-039"
+    },
+    {
+      "edge_function": "resume-parse",
+      "frontend": "src/components/recruitment/ai/ResumeParser.tsx",
+      "gap_id": "GAP-042"
+    },
+    {
+      "edge_function": "admin-operations",
+      "frontend": "src/components/admin/users/EnhancedUserManagement.tsx",
+      "gap_id": "GAP-021"
+    },
+    {
+      "edge_function": "enterprise-rbac",
+      "frontend": "src/hooks/useRoleManagement.ts",
+      "gap_id": "GAP-014"
+    },
+    {
+      "edge_function": "enhanced-projects",
+      "frontend": "src/hooks/projects/useComprehensiveProjects.ts",
+      "gap_id": "GAP-023"
+    }
+  ],
+  "coming_soon_audit": {
+    "total_files": 98,
+    "total_matches": 671,
+    "critical_customer_facing": [
+      "src/pages/company/CompanySubscriptionManagement.tsx",
+      "src/components/workspace/AIWorkspaceAssistant.tsx",
+      "src/components/office/DocumentEditor.tsx",
+      "src/pages/app/tools/crm/components/CRMAnalytics.tsx"
+    ]
+  }
+}

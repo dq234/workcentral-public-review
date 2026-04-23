@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "status": "PASS",
+    "services_total": 6,
+    "duplicate_service_keys": 0,
+    "duplicate_labels": 0,
+    "duplicate_routes": 0,
+    "missing_entitlement_coverage": 0,
+    "portal_mismatch_count": 0,
+    "finance_mismatch_count": 0,
+    "realtime_layout_coverage_ok": true,
+    "tool_entitlement_source_unified": true
+  },
+  "services": [
+    {
+      "key": "meeting-rooms",
+      "label": "Meeting Rooms",
+      "portalRoute": "/app/services/meeting-rooms",
+      "adminRoute": "/internal/hub-operations/bookings",
+      "entitlementCoverage": true,
+      "customerVisibilityCoverage": true,
+      "internalVisibilityCoverage": true,
+      "financeCoverage": true
+    },
+    {
+      "key": "training-rooms",
+      "label": "Training Rooms",
+      "portalRoute": "/app/services/training-rooms",
+      "adminRoute": "/internal/hub-operations/bookings",
+      "entitlementCoverage": true,
+      "customerVisibilityCoverage": true,
+      "internalVisibilityCoverage": true,
+      "financeCoverage": true
+    },
+    {
+      "key": "coworking",
+      "label": "Coworking",
+      "portalRoute": "/app/services/coworking",
+      "adminRoute": "/internal/hub-operations/bookings",
+      "entitlementCoverage": true,
+      "customerVisibilityCoverage": true,
+      "internalVisibilityCoverage": true,
+      "financeCoverage": true
+    },
+    {
+      "key": "private-office",
+      "label": "Private Office",
+      "portalRoute": "/app/services/private-office",
+      "adminRoute": "/internal/hub-operations/leases",
+      "entitlementCoverage": true,
+      "customerVisibilityCoverage": true,
+      "internalVisibilityCoverage": true,
+      "financeCoverage": true
+    },
+    {
+      "key": "virtual-office",
+      "label": "Virtual Office",
+      "portalRoute": "/app/subscriptions",
+      "adminRoute": "/internal/finance/subscriptions",
+      "entitlementCoverage": true,
+      "customerVisibilityCoverage": true,
+      "internalVisibilityCoverage": true,
+      "financeCoverage": true
+    },
+    {
+      "key": "business-tools",
+      "label": "Business Tools",
+      "portalRoute": "/app/tools",
+      "adminRoute": "/internal/services",
+      "entitlementCoverage": true,
+      "customerVisibilityCoverage": true,
+      "internalVisibilityCoverage": true,
+      "financeCoverage": true
+    }
+  ],
+  "gates": {
+    "G0_registry_exists": "PASS",
+    "G1_unique_registry_keys": "PASS",
+    "G2_customer_portal_uses_registry": "PASS",
+    "G3_no_duplicate_customer_rendering": "PASS",
+    "G4_every_live_service_has_entitlement_compatibility": "PASS",
+    "G5_booking_payment_entitlement_propagation": "PASS",
+    "G6_customer_portal_correct_state": "PASS",
+    "G7_internal_admin_ops_correct_state": "PASS",
+    "G8_finance_matches_service_visibility": "PASS",
+    "G9_realtime_sync_layout_coverage": "PASS",
+    "G10_no_duplicate_route_ownership": "PASS",
+    "G11_business_tools_single_top_level_service": "PASS",
+    "G12_uat_coverage_exists": "PASS",
+    "G13_tool_permissions_entitlement_source_unified": "PASS"
+  },
+  "violations": []
+}

@@ -1,0 +1,230 @@
+{
+  "navigation": {
+    "home": "主页",
+    "dashboard": "仪表板",
+    "services": "服务",
+    "workspace": "工作空间",
+    "business_setup": "企业设立",
+    "virtual_office": "虚拟办公室",
+    "meeting_rooms": "会议室",
+    "coworking": "联合办公",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "login": "登录",
+    "register": "注册",
+    "logout": "退出",
+    "profile": "个人资料",
+    "settings": "设置"
+  },
+  "common": {
+    "welcome": "欢迎",
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "warning": "警告",
+    "info": "信息",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "view": "查看",
+    "create": "创建",
+    "update": "更新",
+    "confirm": "确认",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一步",
+    "submit": "提交",
+    "reset": "重置",
+    "search": "搜索",
+    "filter": "筛选",
+    "sort": "排序",
+    "export": "导出",
+    "import": "导入",
+    "download": "下载",
+    "upload": "上传",
+    "print": "打印",
+    "share": "分享",
+    "copy": "复制",
+    "paste": "粘贴",
+    "cut": "剪切",
+    "undo": "撤销",
+    "redo": "重做",
+    "select_all": "全选",
+    "deselect_all": "取消全选",
+    "required": "必填",
+    "optional": "可选",
+    "yes": "是",
+    "no": "否",
+    "ok": "确定",
+    "close": "关闭",
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "refresh": "刷新",
+    "reload": "重新加载",
+    "help": "帮助",
+    "support": "支持",
+    "documentation": "文档",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "cookies": "Cookie政策"
+  },
+  "business": {
+    "company_registration": "公司注册",
+    "business_name": "企业名称",
+    "business_type": "企业类型",
+    "industry": "行业",
+    "description": "描述",
+    "address": "地址",
+    "phone": "电话",
+    "email": "邮箱",
+    "website": "网站",
+    "registration_number": "注册号",
+    "tax_id": "税务编号",
+    "founded_date": "成立日期",
+    "employees": "员工数",
+    "revenue": "营收",
+    "status": "状态",
+    "active": "活跃",
+    "inactive": "非活跃",
+    "pending": "待处理",
+    "suspended": "暂停",
+    "services": {
+      "virtual_office": {
+        "title": "虚拟办公室服务",
+        "subtitle": "专业商务地址和邮件处理",
+        "description": "获得一个有声望的商务地址、邮件转发和专业电话服务，无需承担实体办公空间的开销。",
+        "features": {
+          "business_address": "专业商务地址",
+          "mail_handling": "邮件接收和转发",
+          "phone_service": "专线电话",
+          "meeting_rooms": "会议室使用权",
+          "reception": "前台服务"
+        },
+        "plans": {
+          "basic": "基础计划",
+          "professional": "专业计划",
+          "enterprise": "企业计划"
+        }
+      },
+      "meeting_rooms": {
+        "title": "会议室和会议厅",
+        "subtitle": "重要会议的专业空间",
+        "description": "配备现代技术的全套会议室，完美适用于客户会议、董事会会议和演示。",
+        "features": {
+          "projector": "高清投影仪和屏幕",
+          "wifi": "高速WiFi",
+          "whiteboard": "交互式白板",
+          "catering": "提供餐饮服务",
+          "parking": "免费停车",
+          "security": "24/7安保"
+        }
+      },
+      "coworking": {
+        "title": "联合办公空间",
+        "subtitle": "现代专业人士的灵活工作空间",
+        "description": "加入我们现代联合办公空间中充满活力的企业家和专业人士社区。",
+        "features": {
+          "hot_desk": "共享办公桌",
+          "dedicated_desk": "专属办公桌选项",
+          "private_office": "私人办公室套间",
+          "networking": "网络活动",
+          "kitchen": "共享厨房和休息室",
+          "printing": "打印和扫描"
+        }
+      }
+    }
+  },
+  "workspace": {
+    "book_now": "立即预订",
+    "availability": "可用性",
+    "capacity": "容量",
+    "amenities": "设施",
+    "location": "位置",
+    "price": "价格",
+    "duration": "时长",
+    "date": "日期",
+    "time": "时间",
+    "guests": "客人",
+    "booking_confirmed": "预订已确认",
+    "booking_cancelled": "预订已取消",
+    "booking_pending": "预订待处理",
+    "payment_required": "需要付款",
+    "payment_completed": "付款完成"
+  },
+  "dashboard": {
+    "overview": "概览",
+    "analytics": "分析",
+    "bookings": "预订",
+    "payments": "付款",
+    "documents": "文档",
+    "notifications": "通知",
+    "recent_activity": "最近活动",
+    "upcoming_bookings": "即将到来的预订",
+    "total_bookings": "总预订数",
+    "total_spent": "总支出",
+    "active_services": "活跃服务",
+    "quick_actions": "快速操作"
+  },
+  "marketing": {
+    "hero": {
+      "title": "用WorkCentral改变您的业务",
+      "subtitle": "现代企业的完整工作空间解决方案",
+      "description": "从公司注册到虚拟办公室和会议室 - 您成功所需的一切都在一个平台上。",
+      "cta_primary": "立即开始",
+      "cta_secondary": "了解更多"
+    },
+    "features": {
+      "title": "成功所需的一切",
+      "subtitle": "一站式综合商业解决方案",
+      "items": {
+        "registration": {
+          "title": "快速公司注册",
+          "description": "在24-48小时内注册您的企业，完全合规"
+        },
+        "virtual_office": {
+          "title": "优质虚拟办公室",
+          "description": "主要城市黄金地段的专业地址"
+        },
+        "meeting_spaces": {
+          "title": "现代会议空间",
+          "description": "为您所有商务会议提供全套设备房间"
+        },
+        "coworking": {
+          "title": "灵活工作空间",
+          "description": "加入我们成功企业家和专业人士的社区"
+        }
+      }
+    },
+    "testimonials": {
+      "title": "客户评价",
+      "subtitle": "加入数千家成功企业"
+    },
+    "pricing": {
+      "title": "选择您的计划",
+      "subtitle": "适合各种规模企业的灵活定价",
+      "monthly": "月付",
+      "yearly": "年付",
+      "save_percent": "节省{{percent}}%",
+      "most_popular": "最受欢迎",
+      "contact_sales": "联系销售",
+      "features_included": "包含功能：",
+      "unlimited": "无限制",
+      "per_month": "每月",
+      "billed_monthly": "按月计费",
+      "billed_yearly": "按年计费"
+    }
+  },
+  "footer": {
+    "company": "公司",
+    "services": "服务",
+    "support": "支持",
+    "legal": "法律",
+    "newsletter": "新闻通讯",
+    "newsletter_description": "订阅获取最新消息和更新",
+    "newsletter_placeholder": "输入您的邮箱",
+    "subscribe": "订阅",
+    "copyright": "© {{year}} WorkCentral. 保留所有权利。",
+    "follow_us": "关注我们"
+  }
+}

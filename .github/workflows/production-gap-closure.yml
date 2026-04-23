@@ -1,0 +1,67 @@
+name: Production Gap Closure Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ci-gates:
+    name: Production Gap Closure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ─── Existing gates ───────────────────────────────
+      - name: "Gate: No Email-Domain Access"
+        run: node scripts/ci/no-email-domain-access-guardrail.mjs
+
+      - name: "Gate: Journey Resolver"
+        run: node scripts/ci/journey-resolver-gate.mjs
+
+      - name: "Gate: Prompt Spine"
+        run: node scripts/ci/prompt-spine-gate.mjs
+
+      - name: "Gate: Role Prompt Spine"
+        run: node scripts/ci/role-prompt-spine-gate.mjs
+
+      - name: "Gate: Role Prompt Engine"
+        run: node scripts/ci/role-prompt-engine-gate.mjs
+
+      - name: "Gate: Zoho SalesIQ"
+        run: node scripts/ci/zoho-salesiq-integration-gate.mjs
+
+      # ─── Phase 10 gates ──────────────────────────────
+      - name: "Gate: No Placeholders"
+        run: node scripts/ci/no-placeholder-gate.mjs
+
+      - name: "Gate: Payment Truth (billing SSOT)"
+        run: node scripts/ci/payment-truth-gate.mjs
+
+      - name: "Gate: Service Entitlements"
+        run: node scripts/ci/service-entitlement-gate.mjs
+
+      - name: "Gate: Super Admin Governance"
+        run: node scripts/ci/super-admin-governance-gate.mjs
+
+      - name: "Gate: Realtime Sync"
+        run: node scripts/ci/realtime-sync-gate.mjs
+
+      - name: "Gate: Module Readiness"
+        run: node scripts/ci/module-readiness-gate.mjs
+
+      # ─── LSMP V1 additional gates ────────────────────
+      - name: "Gate: Public Kiosk Safety"
+        run: node scripts/ci/public-kiosk-safety-gate.mjs
+
+      - name: "Gate: Finance Billing Truth"
+        run: node scripts/ci/finance-billing-truth-gate.mjs

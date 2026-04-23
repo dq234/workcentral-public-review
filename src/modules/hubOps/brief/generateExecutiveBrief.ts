@@ -1,0 +1,159 @@
+/**
+ * Deterministic Executive Brief Markdown Generator
+ * 
+ * Produces brief_markdown strictly from brief_json — no hallucination.
+ * Every line of output maps 1:1 to a brief_json field.
+ * This is a pure function: same input always produces same output.
+ */
+
+export interface BriefAtAGlance {
+  power_downtime_min: number;
+  internet_downtime_min: number;
+  water_downtime_min: number;
+  event_count: number;
+  session_count: number;
+  power_event_count: number;
+}
+
+export interface BriefSLARisk {
+  risk_pct: number;
+  predicted_breach: boolean;
+  reason: string | null;
+  factors?: Array<{ factor: string; adjustment_pct: number; detail: string }>;
+}
+
+export interface BriefMissedEvents {
+  count: number;
+  flags: Array<{
+    type: string;
+    confidence: string;
+    suggested_action: string;
+    count?: number;
+    avg_daily_events?: number;
+  }>;
+}
+
+export interface BriefCostSignals {
+  status?: string;
+  generator_minutes?: number;
+  outage_minutes?: number;
+  estimated_cost?: number;
+  cost_per_outage_minute?: number;
+  currency?: string;
+}
+
+export interface BriefDataConfidence {
+  score: number;
+  factors: Array<{ factor: string; penalty: number; detail: string }>;
+}
+
+export interface BriefJSON {
+  hub_name: string;
+  day: string;
+  at_a_glance: BriefAtAGlance;
+  sla_risk: BriefSLARisk | { status: string };
+  missed_events: BriefMissedEvents;
+  cost_signals: BriefCostSignals;
+  data_confidence: BriefDataConfidence;
+}
+
+/**
+ * Generate deterministic brief_markdown from brief_json.
+ * 
+ * CANONICAL SECTIONS (in order):
+ * 1. Header
+ * 2. Today at a Glance
+ * 3. SLA Risk
+ * 4. Major Incidents / Missed Events (conditional)
+ * 5. Cost Signals
+ * 6. Data Confidence
+ * 7. Footer
+ */
+export function generateExecutiveBriefMarkdown(json: BriefJSON): string {
+  const lines: string[] = [];
+
+  // 1. Header
+  lines.push(`# Executive Brief — ${json.hub_name} (${json.day})`);
+  lines.push('');
+
+  // 2. Today at a Glance
+  lines.push('## Today at a Glance');
+  lines.push(`- **Power downtime:** ${json.at_a_glance.power_downtime_min} min`);
+  lines.push(`- **Internet downtime:** ${json.at_a_glance.internet_downtime_min} min`);
+  lines.push(`- **Water downtime:** ${json.at_a_glance.water_downtime_min} min`);
+  lines.push(`- **Events logged:** ${json.at_a_glance.event_count} | **Sessions:** ${json.at_a_glance.session_count} | **Power events:** ${json.at_a_glance.power_event_count}`);
+  lines.push('');
+
+  // 3. SLA Risk
+  lines.push('## SLA Risk');
+  if ('status' in json.sla_risk && json.sla_risk.status === 'missing_policy') {
+    lines.push('- ℹ️ **No SLA policy configured for this hub.** Configure one in Hub Settings to enable breach prediction.');
+  } else {
+    const sla = json.sla_risk as BriefSLARisk;
+    lines.push(`- **Risk level:** ${sla.risk_pct}%`);
+    if (sla.predicted_breach) {
+      lines.push(`- ⚠️ **Predicted breach:** ${sla.reason || 'Unknown'}`);
+    } else {
+      lines.push('- ✅ No SLA breach predicted');
+    }
+    if (sla.factors && sla.factors.length > 0) {
+      lines.push('- **Adjustment factors:**');
+      for (const f of sla.factors) {
+        lines.push(`  - ${f.factor}: +${f.adjustment_pct}% (${f.detail})`);
+      }
+    }
+  }
+  lines.push('');
+
+  // 4. Missed Event Flags (conditional)
+  if (json.missed_events.count > 0) {
+    lines.push(`## Missed Event Flags (${json.missed_events.count})`);
+    for (const flag of json.missed_events.flags) {
+      const label = flag.type.replace(/_/g, ' ');
+      lines.push(`- **${label}** [${flag.confidence}]: ${flag.suggested_action}`);
+    }
+    lines.push('');
+  }
+
+  // 5. Cost Signals
+  lines.push('## Cost Signals');
+  if (json.cost_signals.status === 'missing_policy') {
+    lines.push('- ℹ️ **No cost policy configured.** Add generator fuel costs in Hub Settings to enable cost tracking.');
+  } else {
+    lines.push(`- **Generator runtime:** ${json.cost_signals.generator_minutes ?? 0} min`);
+    lines.push(`- **Estimated fuel cost:** ${json.cost_signals.currency ?? 'NGN'} ${(json.cost_signals.estimated_cost ?? 0).toLocaleString('en-NG')}`);
+    lines.push(`- **Power outage duration:** ${json.cost_signals.outage_minutes ?? 0} min`);
+    if ((json.cost_signals.cost_per_outage_minute ?? 0) > 0) {
+      lines.push(`- **Cost per outage minute:** ${json.cost_signals.currency ?? 'NGN'} ${json.cost_signals.cost_per_outage_minute}`);
+    }
+  }
+  lines.push('');
+
+  // 6. Data Confidence
+  lines.push('## Data Confidence');
+  lines.push(`- **Score:** ${json.data_confidence.score}/100`);
+  if (json.data_confidence.factors.length > 0) {
+    lines.push('- **Factors:**');
+    for (const f of json.data_confidence.factors) {
+      lines.push(`  - ${f.factor}: ${f.penalty} (${f.detail})`);
+    }
+  } else {
+    lines.push('- All data quality checks passed');
+  }
+  lines.push('');
+
+  // 7. Footer
+  lines.push('---');
+  lines.push(`*Generated by WorkCentral Intelligence Engine on ${json.day}. This brief is deterministic and derived solely from operational data.*`);
+
+  return lines.join('\n');
+}
+
+/**
+ * Verify that brief_markdown was generated from brief_json.
+ * Returns true if regenerating from json produces the same markdown.
+ */
+export function verifyBriefIntegrity(briefJson: BriefJSON, briefMarkdown: string): boolean {
+  const regenerated = generateExecutiveBriefMarkdown(briefJson);
+  return regenerated.trim() === briefMarkdown.trim();
+}

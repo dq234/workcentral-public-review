@@ -1,0 +1,113 @@
+
+/* Tools Animations */
+
+.tool-card-hover {
+  transition: all 0.3s ease;
+}
+
+.tool-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+}
+
+.tool-icon-container {
+  transition: all 0.3s ease;
+}
+
+.tool-card-hover:hover .tool-icon-container {
+  background-color: var(--primary);
+  color: white;
+}
+
+.tool-stat-badge {
+  transition: all 0.3s ease;
+}
+
+.tool-stat-badge:hover {
+  transform: scale(1.05);
+}
+
+.tool-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.tool-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.tool-button:hover::after {
+  height: 100%;
+}
+
+/* Fade In Animation */
+@keyframes toolsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tools-fade-in {
+  animation: toolsFadeIn 0.4s ease-out forwards;
+}
+
+/* Staggered child animations */
+.staggered-fade-in > * {
+  opacity: 0;
+  animation: toolsFadeIn 0.4s ease-out forwards;
+}
+
+.staggered-fade-in > *:nth-child(1) { animation-delay: 0.1s; }
+.staggered-fade-in > *:nth-child(2) { animation-delay: 0.15s; }
+.staggered-fade-in > *:nth-child(3) { animation-delay: 0.2s; }
+.staggered-fade-in > *:nth-child(4) { animation-delay: 0.25s; }
+.staggered-fade-in > *:nth-child(5) { animation-delay: 0.3s; }
+.staggered-fade-in > *:nth-child(6) { animation-delay: 0.35s; }
+.staggered-fade-in > *:nth-child(7) { animation-delay: 0.4s; }
+.staggered-fade-in > *:nth-child(8) { animation-delay: 0.45s; }
+.staggered-fade-in > *:nth-child(9) { animation-delay: 0.5s; }
+.staggered-fade-in > *:nth-child(10) { animation-delay: 0.55s; }
+
+/* Pulse animation for indicators */
+@keyframes toolsPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.tools-pulse {
+  animation: toolsPulse 2s infinite;
+}
+
+/* Enhanced button effects */
+.enhance-on-hover {
+  transition: all 0.3s ease;
+}
+
+.enhance-on-hover:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}

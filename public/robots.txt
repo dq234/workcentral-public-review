@@ -1,0 +1,49 @@
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://workcentral.io/sitemap.xml
+
+# Crawl delay for better server performance
+Crawl-delay: 1
+
+# Block access to admin and private areas
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /app/
+Disallow: /api/
+Disallow: /_redirects
+Disallow: /service-worker.js
+
+# Allow important pages
+Allow: /
+Allow: /business-setup
+Allow: /virtual-office
+Allow: /services
+Allow: /contact
+Allow: /about-us
+Allow: /pricing
+Allow: /locations
+Allow: /book
+Allow: /learn
+Allow: /learn/courses
+Allow: /learn/jobs
+
+# Explicitly allow sitemap before blocking other XML files
+Allow: /sitemap.xml
+
+# Block certain file types that shouldn't be indexed
+# Block log and json files from indexing
+Disallow: /*.json$
+Disallow: /*.log$
+
+# Allow CSS and JS files for better rendering
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.gif$
+Allow: /*.svg$
+Allow: /*.webp$

@@ -1,0 +1,89 @@
+{
+  "module": "hub-operations",
+  "version": "2.1.0",
+  "basePath": "/internal/hub-operations",
+  "generatedAt": "2026-02-11",
+  "routes": [
+    {
+      "label": "Dashboard",
+      "path": "/internal/hub-operations",
+      "routeKey": "hub-ops-dashboard",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsDashboardPage.tsx",
+      "requiredPermissions": ["super_admin", "admin", "manager", "member", "staff", "operations_team", "executive"],
+      "requiredDataDeps": ["hub_daily_operations", "hub_operations_anomalies", "workspace_locations"]
+    },
+    {
+      "label": "Today's Log",
+      "path": "/internal/hub-operations/today",
+      "routeKey": "hub-ops-today",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsTodayPage.tsx",
+      "requiredPermissions": ["super_admin", "operations_team", "manager", "executive"],
+      "requiredDataDeps": ["hub_daily_operations", "hub_power_events", "workspace_locations"]
+    },
+    {
+      "label": "History",
+      "path": "/internal/hub-operations/history",
+      "routeKey": "hub-ops-history",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsHistoryPage.tsx",
+      "requiredPermissions": ["super_admin", "operations_team", "manager", "executive"],
+      "requiredDataDeps": ["hub_daily_operations", "workspace_locations"]
+    },
+    {
+      "label": "Analytics",
+      "path": "/internal/hub-operations/analytics",
+      "routeKey": "hub-ops-analytics",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsAnalyticsPage.tsx",
+      "requiredPermissions": ["super_admin", "operations_team", "manager", "executive"],
+      "requiredDataDeps": ["hub_daily_operations", "workspace_locations"]
+    },
+    {
+      "label": "Anomalies",
+      "path": "/internal/hub-operations/anomalies",
+      "routeKey": "hub-ops-anomalies",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsAnomaliesPage.tsx",
+      "requiredPermissions": ["super_admin", "operations_team", "manager", "executive"],
+      "requiredDataDeps": ["hub_operations_anomalies", "workspace_locations"]
+    },
+    {
+      "label": "Bookings",
+      "path": "/internal/hub-operations/bookings",
+      "routeKey": "hub-ops-bookings",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsBookingsPage.tsx",
+      "requiredPermissions": ["super_admin", "operations_team", "manager", "staff", "admin"],
+      "requiredDataDeps": ["resource_bookings", "workspace_resources"]
+    },
+    {
+      "label": "Bulk Upload",
+      "path": "/internal/hub-operations/bulk-upload",
+      "routeKey": "hub-ops-bulk-upload",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsBulkUploadPage.tsx",
+      "requiredPermissions": ["super_admin", "operations_team", "manager", "executive"],
+      "requiredDataDeps": ["hub_daily_operations"]
+    },
+    {
+      "label": "Insights & Reports",
+      "path": "/internal/hub-operations/insights",
+      "routeKey": "hub-ops-insights",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/operations/HubOperationsInsightsPage.tsx",
+      "requiredPermissions": ["super_admin", "operations_team", "manager", "executive"],
+      "requiredDataDeps": ["hub_daily_operations", "hub_operations_anomalies", "hub_ops_insights"]
+    },
+    {
+      "label": "Reception & Visitors",
+      "path": "/internal/hub-operations/reception",
+      "routeKey": "hub-ops-reception",
+      "featureFlag": null,
+      "expectedComponent": "src/pages/internal/reception/ReceptionLiveDashboard.tsx",
+      "requiredPermissions": ["super_admin", "admin", "manager", "member", "staff", "operations_team", "executive", "support_team", "reception_team"],
+      "requiredDataDeps": ["visitor_visitors", "visitor_preregistrations"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "booking": {
+    "select_date": "Sélectionner une date",
+    "select_time": "Sélectionner l'heure",
+    "available": "Disponible",
+    "partially_booked": "Partiellement réservé",
+    "fully_booked": "Complet",
+    "time_slots": "Créneaux disponibles",
+    "no_slots": "Aucun créneau disponible pour cette date",
+    "try_different_date": "Essayez une autre date",
+    "open": "Libre",
+    "booked": "Réservé",
+    "booking_calendar": "Calendrier des réservations",
+    "today": "Aujourd'hui",
+    "additional_info": "Informations supplémentaires",
+    "custom_field_required": "{{field}} est requis",
+    "conflict_error": "Ce créneau est déjà réservé. Veuillez en choisir un autre.",
+    "proceed_to_payment": "Procéder au paiement",
+    "booking_confirmed": "Réservation confirmée",
+    "check_email": "Consultez vos e-mails pour les détails",
+    "staff_availability": "Disponibilité du personnel",
+    "weekly_availability": "Disponibilité hebdomadaire",
+    "time_off": "Congés",
+    "not_available": "Non disponible",
+    "add_slot": "Ajouter un créneau",
+    "add_time_off": "Ajouter un congé",
+    "form_fields": "Champs du formulaire",
+    "add_field": "Ajouter un champ"
+  }
+}

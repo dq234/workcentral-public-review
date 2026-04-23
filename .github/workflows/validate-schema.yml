@@ -1,0 +1,29 @@
+name: "Database Integrity Check"
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate-fragmentation:
+    name: "Validate No Fragmentation"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Fragmentation Validator
+        # The script exits with code 1 on failure, which will fail the CI job
+        run: npx ts-node scripts/validate-no-fragmentation.ts

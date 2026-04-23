@@ -1,0 +1,28 @@
+name: Security Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  security-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: LSMP VO Market Readiness
+        run: node scripts/ci/lsmp-vo-market-readiness-validator.mjs
+
+      - name: Upload VO validator artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vo_market_readiness_violations
+          path: artifacts/vo_market_readiness_violations.json

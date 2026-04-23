@@ -1,0 +1,36 @@
+
+{
+  "name": "WorkCentral - Complete Business Setup & Workspace Solutions",
+  "short_name": "WorkCentral",
+  "description": "Transform your business vision into reality with WorkCentral's integrated business solutions including instant company setup, virtual offices, meeting rooms, digital tools, and growth advisory services in Nigeria.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f7db15",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-NG",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "/lovable-uploads/cfa91795-9618-427e-b166-5e6eafae9a07.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/lovable-uploads/cfa91795-9618-427e-b166-5e6eafae9a07.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/lovable-uploads/cfa91795-9618-427e-b166-5e6eafae9a07.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ]
+}

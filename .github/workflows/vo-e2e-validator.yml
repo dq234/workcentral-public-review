@@ -1,0 +1,22 @@
+name: VO E2E Validator
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  vo-e2e-static-gates:
+    name: VO Static Gates (P0 fail-closed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run VO E2E Validator
+        run: node scripts/ci/vo-e2e-validator.mjs

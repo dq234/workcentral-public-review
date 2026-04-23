@@ -1,0 +1,32 @@
+name: Service Visibility Validator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/lib/services/**'
+      - 'src/lib/entitlements/**'
+      - 'src/pages/app/tools/**'
+      - 'src/components/entitlements/**'
+      - 'src/services/canonicalInvoiceAdapter.ts'
+      - 'src/hooks/useCrossPortalSync.ts'
+      - 'src/components/layout/**'
+  pull_request:
+    branches: [main]
+
+jobs:
+  service-visibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Service Visibility Validator
+        run: node scripts/ci/service-visibility-validator.mjs
+      - name: Upload Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-visibility-report
+          path: artifacts/service_visibility_report.json

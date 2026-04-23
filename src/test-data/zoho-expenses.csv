@@ -1,0 +1,4 @@
+Expense#,Date,Description,Amount,Tax Amount,Category,Vendor Name,Payment Mode,Currency Code,Status,Notes
+EXP-001,2024-01-10,Office Supplies Purchase,250.50,25.05,Office Supplies,Office Depot,Credit Card,USD,Approved,Monthly office supplies
+EXP-002,2024-01-12,Travel to Client Meeting,450.00,0.00,Travel & Transport,Uber,Cash,USD,Approved,Client meeting transportation
+EXP-003,2024-01-15,Software License Renewal,999.00,99.90,Software & Technology,Adobe,Bank Transfer,USD,Approved,Annual Creative Suite license

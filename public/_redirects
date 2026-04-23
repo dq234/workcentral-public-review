@@ -1,0 +1,8 @@
+# SEO-safe redirects (301 for canonical URLs)
+/courses        /learn/courses    301
+/courses/       /learn/courses    301
+/office-suites   /services/physical-office   301
+/meeting-rooms   /services/meeting-rooms     301
+
+# SPA fallback (must be last)
+/*    /index.html   200

@@ -1,0 +1,46 @@
+name: UX Prompt Spine Gate
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/ci/**'
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/ci/**'
+      - '.github/workflows/**'
+
+jobs:
+  ux-prompt-spine-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Role Prompt Spine Gate (fail-closed)
+        run: node scripts/ci/role-prompt-spine-gate.mjs
+
+      - name: Zoho SalesIQ Integration Gate (fail-closed)
+        run: node scripts/ci/zoho-salesiq-integration-gate.mjs
+
+      - name: Upload gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: role-prompt-spine-report
+          path: |
+            artifacts/role_prompt_spine_report.json
+            artifacts/zoho_salesiq_gate_report.json
+            docs/validators/role-prompt-matrix-validator-v1.md
+            docs/validators/zoho-salesiq-integration-validator-v1.md

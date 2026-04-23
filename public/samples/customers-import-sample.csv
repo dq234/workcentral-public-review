@@ -1,0 +1,6 @@
+business_name,contact_person,email,phone,address,type,status,tags
+Acme Corporation,John Williams,john.williams@acme.com,+234-701-234-5678,"123 Business District Lagos Nigeria",enterprise,active,"enterprise,technology"
+Local Retail Store,Maria Garcia,maria@localretail.com,+234-702-345-6789,"456 Market Street Abuja Nigeria",small_business,active,"retail,local"
+Digital Marketing Agency,Chris Johnson,chris@digitalagency.com,+234-703-456-7890,"789 Creative Avenue Port Harcourt Nigeria",medium_business,active,"marketing,digital"
+Manufacturing Co,Ahmed Ibrahim,ahmed@manufacturing.com,+234-704-567-8901,"321 Industrial Zone Kano Nigeria",enterprise,active,"manufacturing,b2b"
+Consulting Firm,Grace Okafor,grace@consulting.com,+234-705-678-9012,"654 Professional Center Ibadan Nigeria",medium_business,pending,"consulting,professional"
